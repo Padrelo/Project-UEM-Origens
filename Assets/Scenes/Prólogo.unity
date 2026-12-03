@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 120158625}
   - component: {fileID: 120158624}
   - component: {fileID: 120158623}
+  - component: {fileID: 120158627}
   m_Layer: 0
   m_Name: barco finalizado pintura
   m_TagString: Untagged
@@ -245,6 +246,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1690284501}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &120158627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 120158622}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f10a4e5f1d41f43ad7cd7a6725fad5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogue: {fileID: 11400000, guid: 807169f8e5f1db347869dfe8a26b43a9, type: 2}
+  playerCanSkip: 0
+  autoAdvanceSeconds: 0
+  director: {fileID: 246544592}
+  onFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &246544591
 GameObject:
   m_ObjectHideFlags: 0
@@ -894,7 +914,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canvasGroup: {fileID: 2133598258}
   fadeDuration: 3
-  sceneName: 
+  sceneName: Battle test
 --- !u!1 &1690284500
 GameObject:
   m_ObjectHideFlags: 0

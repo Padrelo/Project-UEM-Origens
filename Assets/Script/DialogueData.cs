@@ -17,7 +17,7 @@ public class DialogueNode
     public Sprite portrait;
     [TextArea(2, 6)] public string text;
 
-    [Tooltip("Índice do próximo nó. -1 = segue para o próximo da lista.")]
+    [Tooltip("Índice do próximo nó. 0 ou -1 = segue para o próximo da lista. Use um número maior que 0 para pular para outro nó.")]
     public int nextNode = -1;
     [Tooltip("Marque para encerrar o diálogo depois deste nó.")]
     public bool endsDialogue;

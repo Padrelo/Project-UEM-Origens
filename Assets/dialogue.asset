@@ -15,14 +15,14 @@ MonoBehaviour:
   nodes:
   - speaker: yasashi
     portrait: {fileID: 0}
-    text: 'ola mundo '
+    text: 'tchau mundo '
     nextNode: 0
     endsDialogue: 0
     choices: []
     eventId: 
-  - speaker: npc
+  - speaker: yasashi
     portrait: {fileID: 0}
-    text: 'tchau mundo '
+    text: 00000
     nextNode: 0
     endsDialogue: 1
     choices: []

@@ -61,8 +61,31 @@ public class DialogueManager : MonoBehaviour
     {
         if (!IsOpen) return;
 
-        if (allowClose && Input.GetKeyDown(closeKey)) { End(); return; }
-        if (Input.GetKeyDown(advanceKey) || Input.GetMouseButtonDown(0)) Advance();
+        if (allowClose && ClosePressed()) { End(); return; }
+        if (AdvancePressed()) Advance();
+    }
+
+    // Funciona com o Input Manager antigo, com o novo Input System ou com os dois.
+    private bool AdvancePressed()
+    {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+        var kb = UnityEngine.InputSystem.Keyboard.current;
+        var mouse = UnityEngine.InputSystem.Mouse.current;
+        return (kb != null && kb.spaceKey.wasPressedThisFrame)
+            || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+#else
+        return Input.GetKeyDown(advanceKey) || Input.GetMouseButtonDown(0);
+#endif
+    }
+
+    private bool ClosePressed()
+    {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+        var kb = UnityEngine.InputSystem.Keyboard.current;
+        return kb != null && kb.escapeKey.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(closeKey);
+#endif
     }
 
     // ---------- API pública ----------
@@ -97,7 +120,7 @@ public class DialogueManager : MonoBehaviour
 
         if (node.endsDialogue) { End(); return; }
 
-        int next = node.nextNode >= 0 ? node.nextNode : index + 1;
+        int next = node.nextNode > 0 ? node.nextNode : index + 1; // 0 e -1 = segue a lista
         ShowNode(next);
     }
 

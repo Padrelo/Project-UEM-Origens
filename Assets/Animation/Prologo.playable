@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Name: AnimationPlayableAsset
   m_EditorClassIdentifier: 
   m_Clip: {fileID: 7400000, guid: ab54adb026cb5c940be348db952ccfb8, type: 2}
-  m_Position: {x: 0, y: -150, z: 0}
+  m_Position: {x: 20, y: -150, z: 0}
   m_EulerAngles: {x: 0, y: 0, z: 0}
   m_UseTrackMatchFields: 1
   m_MatchTargetFields: 63
